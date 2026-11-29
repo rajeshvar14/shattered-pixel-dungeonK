@@ -933,15 +933,15 @@ mobs.add(comradeSprite);
 if (coopUpdateTimer <= 0f) {
     coopUpdateTimer = 0.05f;
 
-    if (Dungeon.hero != null) {
+ /*   if (Dungeon.hero != null) {
 		if(Dungeon.thekr!=null && Dungeon.kr14%2==0)
 		{
 			CoOpScene.publishLocalState(
                 Dungeon.thekr.pos,
                 CoOpScene.localTargetCell());
-		/*Bundle snapshot3 = new Bundle();
+		Bundle snapshot3 = new Bundle();
 		Dungeon.thekr.storeInBundle(snapshot3);
-		Dungeon.hero.restoreFromBundle(snapshot3);*/
+		Dungeon.hero.restoreFromBundle(snapshot3);
 		}
 		else
 		{
@@ -951,19 +951,19 @@ if (coopUpdateTimer <= 0f) {
 		}
     }
 
- /*   if (Dungeon.comrade != null && comradeSprite != null
+    if (Dungeon.comrade != null && comradeSprite != null
             && comradeSprite.pos != Dungeon.comrade.pos) {
         comradeSprite.place(Dungeon.comrade.pos);
-    }*/
+    }
 	if (Dungeon.comrade != null && comradeSprite != null
         && displayedComradePos != Dungeon.comrade.pos) {
     comradeSprite.place(Dungeon.comrade.pos);
     displayedComradePos = Dungeon.comrade.pos;
 	}
-
+*/
    processrekdata();
 	
-	
+
 }
 		if (notifyDelay > 0) notifyDelay -= Game.elapsed;
 
@@ -1062,11 +1062,22 @@ if (coopUpdateTimer <= 0f) {
     while ((pkt = disp.pollReceived()) != null) {
         if (pkt instanceof MobSyncPacket) {
             applyMobSync((MobSyncPacket) pkt);
-        } /*else if (pkt instanceof LevelSnapshotPacket) {
+        }
+	  else if (pkt instanceof Herosynk) {
+            applyHerosynk((Herosynk) pkt);
+	}
+		/*else if (pkt instanceof LevelSnapshotPacket) {
             applyLevelSnapshot((LevelSnapshotPacket) pkt);
         }*/
     }
 }
+	private void applyHerosync(Herosynk pkt)
+	{
+		Dungeon.thekr.pos=Dungeon hero.pos;
+		Dungeon.hero.pos=pkt.pos;
+		Dungeon.hero.HP=pkt.hp;
+		Herosprite.move(Dungeon.thekr.pos,pkt.pos);
+	}
 
 private void applyMobSync(MobSyncPacket pkt) {
     Actor actor = Actor.findById(pkt.mobId);
@@ -2084,7 +2095,11 @@ private void applyMobSync(MobSyncPacket pkt) {
 			}
 			if (Dungeon.hero.handle( cell ))
 			{
-				    CoOpScene.noteLocalTargetCell(cell);
+				Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP);
+				if (NetworkManager.isConnected()) {
+    NetworkManager.getDispatcher().send(hk);
+				}
+				  //  CoOpScene.noteLocalTargetCell(cell);
 				Dungeon.hero.next();
 			}
 			
