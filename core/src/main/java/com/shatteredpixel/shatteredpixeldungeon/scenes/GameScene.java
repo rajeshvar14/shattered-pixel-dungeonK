@@ -1073,10 +1073,15 @@ if (coopUpdateTimer <= 0f) {
 }
 	private void applyHerosync(Herosynk pkt)
 	{
+		if(Dungeon.kr14%2==1 && Dungeon.comrade.pos!=pkt.pos)
+		{
 		Dungeon.thekr.pos=Dungeon hero.pos;
 		Dungeon.hero.pos=pkt.pos;
 		Dungeon.hero.HP=pkt.hp;
-		Herosprite.move(Dungeon.thekr.pos,pkt.pos);
+		Herosprite.move(Dungeon.comrade.pos,pkt.pos);
+		Dungeon.comrade.pos=pkt.pos;
+			Dungeon.kr14++;
+		}
 	}
 
 private void applyMobSync(MobSyncPacket pkt) {
@@ -2043,39 +2048,40 @@ private void applyMobSync(MobSyncPacket pkt) {
 			Dungeon.thekr=null;
 			}
 		//	Dungeon.hero.pos = Dungeon.kr14;
-			if(Dungeon.kr14%2==1 && Dungeon.comrade!=null)
+			if(Dungeon.kr14%2==1 )
 			{
-				if(Dungeon.ktrn==Dungeon.comrade.targetCell)
+				if(Dungeon.ktrn==Dungeon.comrade.pos)
 				{
 					GLog.h("comrade's turn");
 				}
-				if (Dungeon.comrade.targetCell!=-1 && Dungeon.ktrn!=Dungeon.comrade.targetCell)
+			//	if (Dungeon.comrade.targetCell!=-1 && Dungeon.ktrn!=Dungeon.comrade.targetCell)
+				else
 				{
-					Dungeon.kr14++;
-				Dungeon.ktrn=Dungeon.comrade.targetCell;
+			//		Dungeon.kr14++;
+				Dungeon.ktrn=Dungeon.comrade.pos;
 				
-		     	kturn = false;
+		   //  	kturn = false;
 					//Char kh = Actor.findChar(Dungeon.comrade.);
 				//	if( kh instanceof Mob)
 					{
 				
-				Dungeon.thekr=new Hero();
-				/*Dungeon.hero.storeInBundle(snapshotk1);
+				/*Dungeon.thekr=new Hero();
+				Dungeon.hero.storeInBundle(snapshotk1);
 				Dungeon.thekr.restoreFromBundle(snapshotk1);
 				Dungeon.comrade.storeInBundle(snapshotk2);
-				Dungeon.hero.restoreFromBundle(snapshotk2);*/
+				Dungeon.hero.restoreFromBundle(snapshotk2);
 				Dungeon.thekr.pos=Dungeon.hero.pos;
-				Dungeon.hero.pos=Dungeon.comrade.pos;
+				Dungeon.hero.pos=Dungeon.comrade.pos;*/
 				
 				
-		if (Dungeon.hero.handle( Dungeon.comrade.targetCell )) {
+	/*	if (Dungeon.hero.handle( Dungeon.comrade.targetCell )) {
 			//Dungeon.hero.storeInBundle(snapshotk2);
 			//Dungeon.comrade.restoreFromBundle(snapshotk2);
 			//Dungeon.therk.storeInBundle(snapshotk);
 			
 			GLog.h("swapped");
 				Dungeon.hero.next();
-		}
+		}*/
 		}
 			}
 			}
