@@ -76,6 +76,8 @@ public class LanStreamDispatcher {
                       /*  case NetPacket.TYPE_LEVEL_SNAPSHOT:
                             received = LevelSnapshotPacket.readFrom(in);
                             break;*/
+                        case NetPacket.TYPE_HERO_SYNC:
+                            received = Herosynk.readFrom(in);
                         case NetPacket.TYPE_MOB_SYNC:
                             received = MobSyncPacket.readFrom(in);
                             break;
