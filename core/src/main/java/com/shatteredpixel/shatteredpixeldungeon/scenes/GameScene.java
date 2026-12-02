@@ -1081,6 +1081,7 @@ if (coopUpdateTimer <= 0f) {
 	comradesprite.move(Dungeon.comrade.pos,pkt.pos);
 			Dungeon.level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
+			level.updateFieldOfView(Dungeon.comrade.pos, Dungeon.level.heroFOV);
 			Dungeon.kr14++;
 		}
 	}
