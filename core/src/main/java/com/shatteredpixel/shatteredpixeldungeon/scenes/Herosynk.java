@@ -13,8 +13,8 @@ public class Herosynk implements NetPacket
     //byte[] k1;
     int pos;
     int hp;
-    boolean[] fow= new boolean (Dungeon.level.heroFOV.length);
-    public herodata(int kpos, int khp , boolean fov[])
+    boolean[] fow= new boolean [Dungeon.level.heroFOV.length];
+    public Herosynk(int kpos, int khp , boolean fov)
     {
       this.pos=kpos;
       this.hp=khp;
@@ -38,7 +38,7 @@ public class Herosynk implements NetPacket
         out.writeInt(pos);
         out.writeInt(hp);
       out.writeInt(fow.length);
-      for() {boolean value : fow)
+      for(boolean value : fow){
       out.writeBoolean(value);
       }
   //    out.write(k1);
@@ -56,6 +56,6 @@ for (int i = 0; i < length; i++) {
 }
       
       
-      return new Herosynk(pos,hp,recievedfov[]);
+      return new Herosynk(pos,hp,recievedfov);
     }
   }
