@@ -1071,17 +1071,17 @@ if (coopUpdateTimer <= 0f) {
         }*/
     }
 }
-	private void applyHerosync(Herosynk pkt)
+	private void applyHerosynk(Herosynk pkt)
 	{
 		if(Dungeon.kr14%2==1 && Dungeon.comrade.pos!=pkt.pos)
 		{
 		//Dungeon.thekr.pos=Dungeon hero.pos;
 		//Dungeon.hero.pos=pkt.pos;
 		Dungeon.hero.HP=pkt.hp;
-	comradesprite.move(Dungeon.comrade.pos,pkt.pos);
-			Dungeon.level.heroFOV=pkt.fow.clone();
+	comradeSprite.move(Dungeon.comrade.pos,pkt.pos);
+			Level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
-			level.updateFieldOfView(Dungeon.comrade.pos, Dungeon.level.heroFOV);
+			Level.updateFieldOfView(Dungeon.comrade.pos, Level.heroFOV);
 			Dungeon.kr14++;
 		}
 	}
@@ -2103,7 +2103,7 @@ private void applyMobSync(MobSyncPacket pkt) {
 			}
 			if (Dungeon.hero.handle( cell ))
 			{
-				Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP);
+				Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP , Level.heroFOV);
 				if (NetworkManager.isConnected()) {
     NetworkManager.getDispatcher().send(hk);
 				}
