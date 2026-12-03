@@ -43,7 +43,7 @@ public class Herosynk implements NetPacket
       }
   //    out.write(k1);
     }
-    public static Herosynk readfrom(DataInputStream in)
+    public static Herosynk readFrom(DataInputStream in)
     {
       int pos = in.readInt();
       int hp = in.readInt();
