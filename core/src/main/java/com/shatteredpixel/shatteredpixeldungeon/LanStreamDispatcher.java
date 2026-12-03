@@ -1,7 +1,7 @@
 package com.shatteredpixel.shatteredpixeldungeon;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MobSyncPacket;
-
+import com.shatteredpixel.shatteredpixeldungeon.scenes.Herosynk;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
