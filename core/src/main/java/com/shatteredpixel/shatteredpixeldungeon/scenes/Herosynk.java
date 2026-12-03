@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
 import com.shatteredpixel.shatteredpixeldungeon.NetPacket;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
