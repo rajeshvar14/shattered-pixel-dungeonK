@@ -1075,7 +1075,7 @@ if (coopUpdateTimer <= 0f) {
 	{
 		if(Dungeon.kr14%2==1 && Dungeon.comrade.pos!=pkt.pos)
 		{
-		Dungeon.thekr.pos=Dungeon hero.pos;
+		Dungeon.thekr.pos=Dungeon.hero.pos;
 		Dungeon.hero.pos=pkt.pos;
 		Dungeon.hero.HP=pkt.hp;
 	comradeSprite.move(Dungeon.comrade.pos,pkt.pos);
