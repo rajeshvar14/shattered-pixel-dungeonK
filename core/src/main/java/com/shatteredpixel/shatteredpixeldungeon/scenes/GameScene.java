@@ -1091,7 +1091,7 @@ if (coopUpdateTimer <= 0f) {
 			
 			GLog.h("comrade receive");
 			}
-			GLog.h(Dungeon.kr14);
+			GLog.h("%d" ,Dungeon.kr14);
 			Dungeon.kr14++;
 		}
 	}
