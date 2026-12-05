@@ -330,7 +330,7 @@ public static void setCoOpComradePosition(int position) {
         comrade = new Comrade();
       //  comrade.live();
     }
-   Actor.remove(comrade);
+   //Actor.remove(comrade);
     comrade.pos = position;
    /* if (!Actor.chars().contains(comrade)) {
         Actor.add(comrade);
