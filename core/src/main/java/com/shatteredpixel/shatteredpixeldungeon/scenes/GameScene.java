@@ -1081,8 +1081,8 @@ if (coopUpdateTimer <= 0f) {
 	comradeSprite.move(Dungeon.comrade.pos,pkt.pos);
 			Dungeon.level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
-			Level.updateFieldOfView(Dungeon.hero, Dungeon.level.heroFOV);
-			Glog.h("comrade receive");
+			Dungeon.level.updateFieldOfView(Dungeon.hero, Dungeon.level.heroFOV);
+			GLog.h("comrade receive");
 			Dungeon.kr14++;
 		}
 	}
@@ -1092,7 +1092,7 @@ private void applyMobSync(MobSyncPacket pkt) {
     if (!(actor instanceof Mob)) {
         return; // Mob not spawned yet or already removed
     }
-Glog.h("mob recieve");
+GLog.h("mob recieve");
     Mob mob = (Mob) actor;
 
 /*	if (pkt.state == "sleeping") {
@@ -2107,7 +2107,7 @@ Glog.h("mob recieve");
 				Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP , Dungeon.level.heroFOV);
 				if (NetworkManager.isConnected()) {
     NetworkManager.getDispatcher().send(hk);
-					Glog.h("send");
+					GLog.h("send");
 				}
 				  //  CoOpScene.noteLocalTargetCell(cell);
 				Dungeon.hero.next();
