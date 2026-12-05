@@ -1077,8 +1077,10 @@ if (coopUpdateTimer <= 0f) {
 		{
 			Dungeon.createCoOpComrade(pkt.pos);
 		}
-		if(Dungeon.kr14%2==1 && Dungeon.comrade.pos!=pkt.pos)
+		if(Dungeon.kr14%2==1)
 		{
+			if(Dungeon.comrade.pos!=pkt.pos)
+			{
 		Dungeon.thekr.pos=Dungeon.hero.pos;
 		Dungeon.hero.pos=pkt.pos;
 		Dungeon.hero.HP=pkt.hp;
@@ -1086,7 +1088,10 @@ if (coopUpdateTimer <= 0f) {
 			Dungeon.level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
 			Dungeon.level.updateFieldOfView(Dungeon.hero, Dungeon.level.heroFOV);
+			
 			GLog.h("comrade receive");
+			}
+			GLog.h(Dungeon.kr14);
 			Dungeon.kr14++;
 		}
 	}
@@ -2100,6 +2105,7 @@ GLog.h("mob recieve");
 				{
 					Dungeon.hero.pos=Dungeon.thekr.pos;
 		GLog.h("reset swap");
+					Dungeon.thekr=null;
 				//	Dungeon.thekr.storeInBundle(snapshotk1);
 				//	Dungeon.hero.restoreFromBundle(snapshotk1);
 				}
