@@ -21,6 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
+import com.shatteredpixel.shatteredpixeldungeon.scenes.Herosynk;
+import com.shatteredpixel.shatteredpixeldungeon.NetworkManager;
+import com.shatteredpixel.shatteredpixeldungeon.LanStreamDispatcher;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Bones;
@@ -926,7 +929,10 @@ public class Hero extends Char {
 				actResult = false;
 			}
 		}
-		
+		Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP , Dungeon.level.heroFOV);
+				if (NetworkManager.isConnected()) {
+    NetworkManager.getDispatcher().send(hk);
+					GLog.h("send");}
 		return actResult;
 	}
 	
