@@ -1164,7 +1164,7 @@ GLog.h("mob recieve");
             if (mob.sprite != null) mob.sprite.place(pkt.pos);
         }
     }*/
-	if(mob.HP<pkt.hp)
+	if(mob.HP>pkt.hp)
 	{	
 		mob.HP=pkt.hp;
 		mob.state = mob.HUNTING;
