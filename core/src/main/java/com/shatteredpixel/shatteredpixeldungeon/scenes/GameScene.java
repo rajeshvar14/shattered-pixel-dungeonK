@@ -2115,7 +2115,7 @@ GLog.h("mob recieve");
 			if (Dungeon.hero.handle( cell ))
 			{
 				//cut the send code
-				}
+				
 				  //  CoOpScene.noteLocalTargetCell(cell);
 				Dungeon.hero.next();
 			}
