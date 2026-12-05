@@ -78,6 +78,7 @@ public class LanStreamDispatcher {
                             break;*/
                         case NetPacket.TYPE_HERO_SYNC:
                             received = Herosynk.readFrom(in);
+                            break;
                         case NetPacket.TYPE_MOB_SYNC:
                             received = MobSyncPacket.readFrom(in);
                             break;
