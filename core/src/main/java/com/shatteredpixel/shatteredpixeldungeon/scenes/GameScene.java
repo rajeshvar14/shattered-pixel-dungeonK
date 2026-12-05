@@ -2114,10 +2114,7 @@ GLog.h("mob recieve");
 			}
 			if (Dungeon.hero.handle( cell ))
 			{
-				Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP , Dungeon.level.heroFOV);
-				if (NetworkManager.isConnected()) {
-    NetworkManager.getDispatcher().send(hk);
-					GLog.h("send");
+				//cut the send code
 				}
 				  //  CoOpScene.noteLocalTargetCell(cell);
 				Dungeon.hero.next();
