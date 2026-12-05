@@ -1073,6 +1073,10 @@ if (coopUpdateTimer <= 0f) {
 }
 	private void applyHerosynk(Herosynk pkt)
 	{
+		if ( Dungeon.comrade== null )
+		{
+			Dungeon.createCoOpComrade(pkt.pos);
+		}
 		if(Dungeon.kr14%2==1 && Dungeon.comrade.pos!=pkt.pos)
 		{
 		Dungeon.thekr.pos=Dungeon.hero.pos;
