@@ -1056,8 +1056,11 @@ if (coopUpdateTimer <= 0f) {
 
 	private void processrekdata() {
     LanStreamDispatcher disp = NetworkManager.getDispatcher();
-    if (disp == null) return;
-
+    if (disp == null) 
+	{
+		GLog.h("no data");
+		return;
+	}
     NetPacket pkt;
     while ((pkt = disp.pollReceived()) != null) {
         if (pkt instanceof MobSyncPacket) {
@@ -1079,6 +1082,10 @@ if (coopUpdateTimer <= 0f) {
 		}
 		if(Dungeon.kr14%2==1)
 		{
+			if(Dungeon.thekr==null)
+			{
+				Dungeon.thekr= new Hero();
+			}
 			if(Dungeon.comrade.pos!=pkt.pos)
 			{
 		Dungeon.thekr.pos=Dungeon.hero.pos;
