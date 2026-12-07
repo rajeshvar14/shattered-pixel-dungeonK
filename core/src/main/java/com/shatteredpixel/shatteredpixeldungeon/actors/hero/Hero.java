@@ -932,7 +932,7 @@ public class Hero extends Char {
 		Herosynk hk = new Herosynk(Dungeon.hero.pos , Dungeon.hero.HP , Dungeon.level.heroFOV);
 				if (NetworkManager.isConnected()) {
     NetworkManager.getDispatcher().send(hk);
-					GLog.h("send");}
+					GLog.h("send %d",Dungeon.hero.HP);}
 		return actResult;
 	}
 	
