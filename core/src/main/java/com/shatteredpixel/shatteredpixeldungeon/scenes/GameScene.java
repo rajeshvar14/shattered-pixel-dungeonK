@@ -1167,7 +1167,7 @@ GLog.h("mob recieve");
     //    Dungeon.level.occupyCell(rat); // Updates level collision grid
 
       //  if (rat.Sprite != null && oldPos != pkt.pos) 
-            rat.move(oldPos, pkt.pos);
+            rat.move(pkt.pos);
 			rat.state = rat.WANDERING;
         
     }
