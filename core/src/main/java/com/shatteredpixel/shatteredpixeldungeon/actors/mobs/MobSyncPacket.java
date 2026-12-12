@@ -31,7 +31,7 @@ public class MobSyncPacket implements NetPacket{
   //  public final int targetPos; // Used if action is MOVE or ATTACK
 //  public Mob.AiState k4= new Sleeping();
     public MobSyncPacket(int synkid, int pos, int hp) {
-        this.synkid = mobId;
+        this.synkid = synkid;
         this.pos = pos;
         this.hp = hp;
       //this.maxHp = maxHp;
