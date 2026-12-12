@@ -22,7 +22,7 @@ public class MobSyncPacket implements NetPacket{
     public static final byte STATE_HUNTING   = 2;
     public static final byte STATE_FLEEING   = 3;
 
-    public final int mobId;
+    public final int synkid;
     public final int pos;
     public final int hp;
   //  public final int maxHp;
@@ -30,8 +30,8 @@ public class MobSyncPacket implements NetPacket{
    // public final byte action;
   //  public final int targetPos; // Used if action is MOVE or ATTACK
 //  public Mob.AiState k4= new Sleeping();
-    public MobSyncPacket(int mobId, int pos, int hp) {
-        this.mobId = mobId;
+    public MobSyncPacket(int synkid, int pos, int hp) {
+        this.synkid = mobId;
         this.pos = pos;
         this.hp = hp;
       //this.maxHp = maxHp;
@@ -46,7 +46,7 @@ public class MobSyncPacket implements NetPacket{
     // Serialize directly to TCP stream
     @Override
     public void writeTo(DataOutputStream out) throws IOException {
-        out.writeInt(mobId);
+        out.writeInt(synkid);
         out.writeInt(pos);
         out.writeInt(hp);
        // out.writeInt(maxHp);
@@ -57,7 +57,7 @@ public class MobSyncPacket implements NetPacket{
 
     // Deserialize directly from TCP stream
     public static MobSyncPacket readFrom(DataInputStream in) throws IOException {
-        int mobId     = in.readInt();
+        int synkid     = in.readInt();
         int pos       = in.readInt();
         int hp        = in.readInt();
      //   int maxHp     = in.readInt();
@@ -77,6 +77,6 @@ public class MobSyncPacket implements NetPacket{
      //  byte state    = in.readByte();
      /*   byte action   = in.readByte();
         int targetPos = in.readInt();*/
-        return new MobSyncPacket(mobId, pos, hp );
+        return new MobSyncPacket(synkid, pos, hp );
     }
   }
