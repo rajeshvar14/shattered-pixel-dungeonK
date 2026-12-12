@@ -47,6 +47,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DemonSpawner;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BannerSprites;
 import com.shatteredpixel.shatteredpixeldungeon.effects.BlobEmitter;
@@ -1152,22 +1153,22 @@ GLog.h("mob recieve");
 	{ return;
 	}
 	if(pkt.hp<=0){
-        if (mob.isAlive()) {
-            mob.die(null);
+        if (rat.isAlive()) {
+            rat.die(null);
         }
         return;
     }
 
     // 3. Handle movement
   //  if (pkt.action == MobSyncPacket.ACTION_MOVE) {
-	if(mob.pos!=pkt.pos){
-        int oldPos = mob.pos;
-        mob.pos = pkt.pos;
-        Dungeon.level.occupyCell(mob); // Updates level collision grid
+	if(rat.pos!=pkt.pos){
+        int oldPos = rat.pos;
+        rat.pos = pkt.pos;
+        Dungeon.level.occupyCell(rat); // Updates level collision grid
 
-        if (mob.sprite != null && oldPos != pkt.pos) {
-            mob.sprite.move(oldPos, pkt.pos);
-			mob.state = mob.WANDERING;
+        if (rat.Sprite != null && oldPos != pkt.pos) {
+            rat.Sprite.move(oldPos, pkt.pos);
+			rat.state = rat.WANDERING;
         }
     }
     // 4. Handle attack animation
@@ -1191,11 +1192,11 @@ GLog.h("mob recieve");
             if (mob.sprite != null) mob.sprite.place(pkt.pos);
         }
     }*/
-	if(mob.HP>pkt.hp)
+	if(rat.HP>pkt.hp)
 	{	
 		GLog.h("rat hp%d ",pkt.hp);
-		mob.HP=pkt.hp;
-		mob.state = mob.HUNTING;
+		rat.HP=pkt.hp;
+		rat.state = rat.HUNTING;
        /* if (mob.sprite != null && pkt.targetPos >= 0) {
             mob.sprite.attack(pkt.targetPos);
 	}*/
