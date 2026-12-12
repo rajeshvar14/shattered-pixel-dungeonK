@@ -78,6 +78,7 @@ if (state == SLEEPING) {
 		MobSyncPacket k3 = new MobSyncPacket (kid, this.pos,this.HP);
 		if (kid>0 && NetworkManager.isConnected()) {
     NetworkManager.getDispatcher().send(k3);
+			GLog.h("rat id%d" ,kid);
 		}
 		
 		return k2;
