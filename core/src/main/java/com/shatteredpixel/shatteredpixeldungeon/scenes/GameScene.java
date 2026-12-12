@@ -1163,13 +1163,13 @@ GLog.h("mob recieve");
   //  if (pkt.action == MobSyncPacket.ACTION_MOVE) {
 	if(rat.pos!=pkt.pos){
         int oldPos = rat.pos;
-        rat.pos = pkt.pos;
-        Dungeon.level.occupyCell(rat); // Updates level collision grid
+     //   rat.pos = pkt.pos;
+    //    Dungeon.level.occupyCell(rat); // Updates level collision grid
 
-        if (rat.Sprite != null && oldPos != pkt.pos) {
-            rat.Sprite.move(oldPos, pkt.pos);
+      //  if (rat.Sprite != null && oldPos != pkt.pos) 
+            rat.move(oldPos, pkt.pos);
 			rat.state = rat.WANDERING;
-        }
+        
     }
     // 4. Handle attack animation
  /*   else if (pkt.action == MobSyncPacket.ACTION_ATTACK) {
