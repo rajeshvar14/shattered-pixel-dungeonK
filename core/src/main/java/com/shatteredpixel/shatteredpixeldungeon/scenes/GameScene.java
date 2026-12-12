@@ -1089,12 +1089,16 @@ if (coopUpdateTimer <= 0f) {
 			if(Dungeon.comrade.pos!=pkt.pos)
 			{
 		Dungeon.thekr.pos=Dungeon.hero.pos;
-		Dungeon.hero.pos=pkt.pos;
+	//	Dungeon.hero.pos=pkt.pos;
+				if(Dungeon.hero.HP>pkt.hp)
+				{
 		Dungeon.hero.HP=pkt.hp;
+					GLog.h("hp%d",pkt.hp);
+				}
 	comradeSprite.move(Dungeon.comrade.pos,pkt.pos);
 			Dungeon.level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
-			Dungeon.level.updateFieldOfView(Dungeon.hero, Dungeon.level.heroFOV);
+		//	Dungeon.level.updateFieldOfView(Dungeon.comrade, Dungeon.level.heroFOV);
 			
 			GLog.h("comrade receive");
 			}
