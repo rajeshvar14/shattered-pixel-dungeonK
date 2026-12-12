@@ -40,6 +40,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.huntress.S
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.spells.DivineSense;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mimic;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Ghost;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Imp;
@@ -216,6 +217,15 @@ public class Dungeon {
 	public static String customSeedText = "";
 	public static long seed;
 	public static long lastPlayed;
+
+	public static void assignCoOpRatSyncIds() {
+    for (Mob mob : level.mobs) {
+        if (mob instanceof Rat) {
+            Rat rat = (Rat) mob;
+            rat.coOpSyncId = (depth << 16) | (rat.pos + 1);
+        }
+    }
+	}
 
 	//we initialize the seed separately so that things like interlevelscene can access it early
 	public static void initSeed(){
