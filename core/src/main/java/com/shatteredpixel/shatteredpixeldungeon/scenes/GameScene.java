@@ -1108,12 +1108,12 @@ if (coopUpdateTimer <= 0f) {
 	}
 
 private void applyMobSync(MobSyncPacket pkt) {
-    Actor actor = Actor.findById(pkt.mobId);
-    if (!(actor instanceof Mob)) {
-        return; // Mob not spawned yet or already removed
-    }
+    //Actor actor = Actor.findById(pkt.mobId);
+   // if (!(actor instanceof Mob)) {
+    //    return; // Mob not spawned yet or already removed
+  //  }
 GLog.h("mob recieve");
-    Mob mob = (Mob) actor;
+// Mob mob = (Mob) actor;
 
 /*	if (pkt.state == "sleeping") {
 		//	bundle.put( STATE, Sleeping.TAG );
@@ -1140,6 +1140,17 @@ GLog.h("mob recieve");
 //mob.state=pkt.state;
     // 2. Handle death first
   //if (pkt.action == MobSyncPacket.ACTION_DIE || pkt.hp <= 0) {
+	Rat rat = null;
+	for (Mob mob : Dungeon.level.mobs) {
+        if (mob instanceof Rat && ((Rat)mob).synkid==pkt.synkid ){
+             rat = (Rat) mob;
+			break;
+        //    rat.synkid = (depth << 16) | (rat.pos + 1);
+        }
+	}
+	if(rat==null)
+	{ return;
+	}
 	if(pkt.hp<=0){
         if (mob.isAlive()) {
             mob.die(null);
@@ -1182,6 +1193,7 @@ GLog.h("mob recieve");
     }*/
 	if(mob.HP>pkt.hp)
 	{	
+		GLog.h("rat hp%d ",pkt.hp);
 		mob.HP=pkt.hp;
 		mob.state = mob.HUNTING;
        /* if (mob.sprite != null && pkt.targetPos >= 0) {
