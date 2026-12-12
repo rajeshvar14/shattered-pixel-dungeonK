@@ -28,7 +28,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.abilities.Ratmogrify
 import com.shatteredpixel.shatteredpixeldungeon.sprites.RatSprite;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
-
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 public class Rat extends Mob {
 
 	{
@@ -43,7 +43,7 @@ public class Rat extends Mob {
 	@Override
 	protected boolean act() {
 		boolean k2 = true;
-		int kid = this.synkid();
+		int kid = this.synkid;
 	//	String state;
 		
 		if (alignment != Alignment.ALLY
