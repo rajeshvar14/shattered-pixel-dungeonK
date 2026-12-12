@@ -222,7 +222,7 @@ public class Dungeon {
     for (Mob mob : level.mobs) {
         if (mob instanceof Rat) {
             Rat rat = (Rat) mob;
-            rat.coOpSyncId = (depth << 16) | (rat.pos + 1);
+            rat.synkid = (depth << 16) | (rat.pos + 1);
         }
     }
 	}
