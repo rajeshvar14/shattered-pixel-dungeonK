@@ -201,6 +201,8 @@ public abstract class Actor implements Bundlable {
 		
 		add( Dungeon.hero );
 	//	if (Dungeon.comrade != null) add( Dungeon.comrade );
+   Dungeon.assignCoOpRatSyncIds();
+
 		
 		for (Mob mob : Dungeon.level.mobs) {
 			add( mob );
