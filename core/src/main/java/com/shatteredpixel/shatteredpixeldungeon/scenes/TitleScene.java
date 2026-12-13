@@ -70,6 +70,7 @@ public class TitleScene extends PixelScene {
 
 	private StyledButton btnPlay;
 	private StyledButton btnCoop;
+	private StyledButton btnPvP;
 	private StyledButton btnSupport;
 	private StyledButton btnRankings;
 	private StyledButton btnJournal;
@@ -180,6 +181,14 @@ public class TitleScene extends PixelScene {
 		};
 		add(btnCoop);
 
+		btnPvP = new StyledButton(GREY_TR, "PvP"){
+			@Override
+			protected void onClick() {
+				ShatteredPixelDungeon.switchScene(hkfight.class);
+			}
+		};
+		add(btnPvP);
+
 		btnSupport = new SupportButton(GREY_TR, Messages.get(this, "support"));
 		add(btnSupport);
 
@@ -223,7 +232,7 @@ public class TitleScene extends PixelScene {
 		add(btnAbout);
 		
 		final int BTN_HEIGHT = 20;
-		int GAP = (int)(h - topRegion - (landscape() ? 3 : 4)*BTN_HEIGHT)/3;
+		int GAP = (int)(h - topRegion - 4*BTN_HEIGHT)/(landscape() ? 4 : 3);
 		GAP /= landscape() ? 3 : 5;
 		GAP = Math.max(GAP, 2);
 
@@ -237,9 +246,10 @@ public class TitleScene extends PixelScene {
 			btnPlay.setRect(btnAreaLeft, insets.top + topRegion+GAP, firstRowWidth, BTN_HEIGHT);
 			align(btnPlay);
 			btnCoop.setRect(btnPlay.right()+2, btnPlay.top(), firstRowWidth, BTN_HEIGHT);
-			btnSupport.setRect(btnCoop.right()+2, btnPlay.top(), buttonAreaWidth - 2*firstRowWidth - 4, BTN_HEIGHT);
+			btnPvP.setRect(btnCoop.right()+2, btnPlay.top(), firstRowWidth, BTN_HEIGHT);
+			btnSupport.setRect(btnAreaLeft, btnPlay.bottom() + GAP, buttonAreaWidth, BTN_HEIGHT);
 			float menuColumnWidth = (buttonAreaWidth - 4) / 3f;
-			btnRankings.setRect(btnPlay.left(), btnPlay.bottom()+ GAP, menuColumnWidth, BTN_HEIGHT);
+			btnRankings.setRect(btnAreaLeft, btnSupport.bottom()+ GAP, menuColumnWidth, BTN_HEIGHT);
 			btnJournal.setRect(btnRankings.right()+2, btnRankings.top(), menuColumnWidth, BTN_HEIGHT);
 			btnNews.setRect(btnJournal.right()+2, btnJournal.top(), menuColumnWidth, BTN_HEIGHT);
 			btnSettings.setRect(btnRankings.left(), btnRankings.bottom() + GAP, menuColumnWidth, BTN_HEIGHT);
@@ -256,7 +266,8 @@ public class TitleScene extends PixelScene {
 
 			btnPlay.setRect(fullLeft, rowTop, fullWidth, BTN_HEIGHT);
 			align(btnPlay);
-			btnCoop.setRect(fullLeft, btnPlay.bottom() + GAP, fullWidth, BTN_HEIGHT);
+			btnCoop.setRect(fullLeft, btnPlay.bottom() + GAP, halfWidth, BTN_HEIGHT);
+			btnPvP.setRect(btnCoop.right() + 2, btnCoop.top(), halfWidth, BTN_HEIGHT);
 			btnSupport.setRect(fullLeft, btnCoop.bottom() + GAP, fullWidth, BTN_HEIGHT);
 
 			btnRankings.setRect(fullLeft, btnSupport.bottom() + GAP, halfWidth, BTN_HEIGHT);
@@ -341,6 +352,7 @@ public class TitleScene extends PixelScene {
 
 		btnPlay.enable(alpha != 0);
 		btnCoop.enable(alpha != 0);
+		btnPvP.enable(alpha != 0);
 		btnSupport.enable(alpha != 0);
 		btnRankings.enable(alpha != 0);
 		btnJournal.enable(alpha != 0);
@@ -351,6 +363,7 @@ public class TitleScene extends PixelScene {
 
 		btnPlay.alpha(alpha);
 		btnCoop.alpha(alpha);
+		btnPvP.alpha(alpha);
 		btnSupport.alpha(alpha);
 		btnRankings.alpha(alpha);
 		btnJournal.alpha(alpha);
