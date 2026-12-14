@@ -1081,15 +1081,10 @@ if (coopUpdateTimer <= 0f) {
 		{
 			Dungeon.createCoOpComrade(pkt.pos);
 		}
-		if(Dungeon.kr14%2==1)
-		{
-			if(Dungeon.thekr==null)
-			{
-				Dungeon.thekr= new Hero();
-			}
+		
 			if(Dungeon.comrade.pos!=pkt.pos)
 			{
-		Dungeon.thekr.pos=Dungeon.hero.pos;
+	//	Dungeon.thekr.pos=Dungeon.hero.pos;
 	//	Dungeon.hero.pos=pkt.pos;
 				if(Dungeon.hero.HP>pkt.hp)
 				{
@@ -1104,8 +1099,8 @@ if (coopUpdateTimer <= 0f) {
 			GLog.h("comrade receive");
 			}
 			GLog.h("%d" ,Dungeon.kr14);
-			Dungeon.kr14++;
-		}
+		//	Dungeon.kr14++;
+		
 	}
 
 private void applyMobSync(MobSyncPacket pkt) {
@@ -2079,19 +2074,19 @@ GLog.h("mob recieve");
 			Boolean kturn = true;
 		//	Bundle snapshotk1 = new Bundle();
 			//	Bundle snapshotk2 = new Bundle();
-			if(Dungeon.kr14==0)
+			/*if(Dungeon.kr14==0)
 			{
 			Dungeon.thekr=null;
-			}
+			}*/
 		//	Dungeon.hero.pos = Dungeon.kr14;
-			if(Dungeon.kr14%2==1 )
+		/*	if(Dungeon.kr14%2==1 )
 			{
-				if(Dungeon.ktrn==Dungeon.comrade.pos)
+				/*if(Dungeon.ktrn==Dungeon.comrade.pos)
 				{
 					GLog.h("comrade's turn");
-				}
+				}*/
 			//	if (Dungeon.comrade.targetCell!=-1 && Dungeon.ktrn!=Dungeon.comrade.targetCell)
-				else
+			/*	else
 				{
 			//		Dungeon.kr14++;
 				Dungeon.ktrn=Dungeon.comrade.pos;
@@ -2099,7 +2094,7 @@ GLog.h("mob recieve");
 		   //  	kturn = false;
 					//Char kh = Actor.findChar(Dungeon.comrade.);
 				//	if( kh instanceof Mob)
-					{
+					
 				
 				/*Dungeon.thekr=new Hero();
 				Dungeon.hero.storeInBundle(snapshotk1);
@@ -2117,13 +2112,13 @@ GLog.h("mob recieve");
 			
 			GLog.h("swapped");
 				Dungeon.hero.next();
-		}*/
 		}
+		
 			}
-			}
-		if (Dungeon.kr14%2==0 && kturn && cell!= null)
+			}*/
+		if (cell!= null)
 		{
-			if(Dungeon.comrade!=null)
+			/*if(Dungeon.comrade!=null)
 			{
 				if(Dungeon.thekr!=null)
 				{
@@ -2135,7 +2130,7 @@ GLog.h("mob recieve");
 				}
 				Dungeon.kr14++;
 				
-			}
+			}*/
 			if (Dungeon.hero.handle( cell ))
 			{
 				//cut the send code
