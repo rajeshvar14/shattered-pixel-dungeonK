@@ -7,16 +7,12 @@ import java.io.IOException;
 
 public class levelsynk implements NetPacket
   {
-    
-    //byte[] k1;
-    int pos;
-    int hp;
-    boolean[] fow= new boolean [Dungeon.level.heroFOV.length];
-    public levelsynk(int kpos, int khp , boolean[] fov)
+    int klen= 0;
+    byte[] k1;
+    public levelsynk(byte[] k2)
     {
-      this.pos=kpos;
-      this.hp=khp;
-      this.fow = fov.clone();
+      klen = k2.length;
+      
      // out.writeByte(FRAME_STATE);
       // out.writeInt(payload.length);
       //if(payload!=null)
@@ -33,25 +29,16 @@ public class levelsynk implements NetPacket
     public void writeTo(DataOutputStream out) throws IOException
     {
     //  out.writeInt(pos);
-        out.writeInt(pos);
-        out.writeInt(hp);
-      out.writeInt(fow.length);
-      for(boolean value : fow){
-      out.writeBoolean(value);
-      }
+        out.writeInt(klen);
+        out.write(k2);
   //    out.write(k1);
     }
     public static levelsynk readFrom(DataInputStream in) throws IOException
     {
-      int pos = in.readInt();
-      int hp = in.readInt();
-      
-int length = in.readInt();               // 1. Read the length first
-boolean[] receivedfov = new boolean[length];
+      int rlen = in.readInt();
+      byte[] k3= new byte[rlen];
+      in.readfully(k3);
 
-for (int i = 0; i < length; i++) {
-    receivedfov[i] = in.readBoolean();  // 2. Read each boolean
-}
       
       
       return new levelsynk(pos,hp,receivedfov);
