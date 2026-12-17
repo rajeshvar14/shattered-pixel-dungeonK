@@ -8,10 +8,11 @@ import java.io.IOException;
 public class levelsynk implements NetPacket
   {
     int klen= 0;
-    public levelsynk(byte[] k1)
+    byte[] k1;
+    public levelsynk(byte[] ktemp)
     {
-      klen = k1.length;
-      
+      klen = ktemp.length;
+      k1 = new byte [klen];
      // out.writeByte(FRAME_STATE);
       // out.writeInt(payload.length);
       //if(payload!=null)
@@ -36,7 +37,7 @@ public class levelsynk implements NetPacket
     {
       int rlen = in.readInt();
       byte[] k4= new byte[rlen];
-      in.readfully(k4);
+      in.readFully(k4);
 
       
       
