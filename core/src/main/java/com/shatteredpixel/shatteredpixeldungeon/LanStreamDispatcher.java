@@ -3,6 +3,7 @@ package com.shatteredpixel.shatteredpixeldungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MobSyncPacket;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.Herosynk;
 import java.io.BufferedInputStream;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.levelsynk;
 import java.io.BufferedOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -73,9 +74,9 @@ public class LanStreamDispatcher {
                     NetPacket received = null;
 
                     switch (type) {
-                      /*  case NetPacket.TYPE_LEVEL_SNAPSHOT:
-                            received = LevelSnapshotPacket.readFrom(in);
-                            break;*/
+                       case NetPacket.TYPE_LEVEL_SYNC:
+                            received = levelsynk.readFrom(in);
+                            break;
                         case NetPacket.TYPE_HERO_SYNC:
                             received = Herosynk.readFrom(in);
                             break;
