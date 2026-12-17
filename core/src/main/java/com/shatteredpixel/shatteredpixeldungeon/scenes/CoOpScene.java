@@ -502,12 +502,17 @@ public static void publishLocalState(int position, int targetCell) {
     }
 
     private static void sendLevelSnapshot(byte[] payload) throws Exception {
-        DataOutputStream out = sessionOut;
+      /*  DataOutputStream out = sessionOut;
         if (out == null || payload == null || payload.length == 0
                 || payload.length > MAX_BUNDLE_BYTES) {
             throw new IllegalStateException("Invalid level snapshot.");
-        }
-
+        }*/
+        Herosynk k3 = new Herosynk (payload);
+		if (NetworkManager.isConnected()) {
+    NetworkManager.getDispatcher().send(k3);
+			GLog.h("kat id%d" ,kid);
+		}
+		
       /*  synchronized (out) {
             out.writeByte(FRAME_LEVEL);
             out.writeInt(payload.length);
