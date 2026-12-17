@@ -507,7 +507,7 @@ public static void publishLocalState(int position, int targetCell) {
                 || payload.length > MAX_BUNDLE_BYTES) {
             throw new IllegalStateException("Invalid level snapshot.");
         }*/
-        Herosynk k3 = new Herosynk (payload);
+        levelsynk k3 = new levelsynk (payload);
 		if (NetworkManager.isConnected()) {
     NetworkManager.getDispatcher().send(k3);
 			GLog.h("kat id%d" ,kid);
@@ -624,15 +624,17 @@ public static void publishLocalState(int position, int targetCell) {
         });
     }
 */
-    private void receiveLevel(DataInputStream in) throws Exception {
-        int length = in.readInt();
+    private void receiveLevel(levelsynk lk) {
+       /* int length = in.readInt();
         if (length <= 0 || length > MAX_BUNDLE_BYTES) {
             throw new IllegalStateException("Invalid level update size: " + length);
         }
 
         final byte[] payload = new byte[length];
         in.readFully(payload);
-
+*/
+		final byte[] payload = new byte[lk.length];
+		payload =lk;
         final CoOpLevelSnapshot.SerializedMetadata metadata =
                 CoOpLevelSnapshot.readMetadata(payload);
 
