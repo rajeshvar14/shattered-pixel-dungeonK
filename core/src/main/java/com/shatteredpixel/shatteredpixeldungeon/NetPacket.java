@@ -5,6 +5,7 @@ import java.io.IOException;
 public interface NetPacket {
     byte TYPE_HERO_SYNC = 1;
     byte TYPE_MOB_SYNC       = 2;
+    byte TYPE_LEVEL_SYNC =3;
     // Easy to expand later:
     // byte TYPE_HERO_MOVE   = 3;
 
