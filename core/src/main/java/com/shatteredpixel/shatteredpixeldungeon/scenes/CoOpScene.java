@@ -510,7 +510,7 @@ public static void publishLocalState(int position, int targetCell) {
         levelsynk k3 = new levelsynk (payload);
 		if (NetworkManager.isConnected()) {
     NetworkManager.getDispatcher().send(k3);
-			GLog.h("kat id%d" ,kid);
+			//GLog.h("kat id%d" ,kid);
 		}
 		
       /*  synchronized (out) {
@@ -538,7 +538,7 @@ public static void publishLocalState(int position, int targetCell) {
             if (type == FRAME_STATE) {
                 receiveState(in);
             } else if (type == FRAME_LEVEL) {
-                receiveLevel(in);
+                //receiveLevel(in);
             } else {
                 throw new IllegalStateException("Unknown co-op frame type.");
             }
@@ -633,8 +633,8 @@ public static void publishLocalState(int position, int targetCell) {
         final byte[] payload = new byte[length];
         in.readFully(payload);
 */
-		final byte[] payload = new byte[lk.length];
-		payload =lk;
+		byte[] payload = new byte[lk.k1.length];
+		payload =lk.k1;
         final CoOpLevelSnapshot.SerializedMetadata metadata =
                 CoOpLevelSnapshot.readMetadata(payload);
 
