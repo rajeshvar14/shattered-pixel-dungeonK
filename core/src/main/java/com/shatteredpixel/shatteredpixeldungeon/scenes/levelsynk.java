@@ -35,7 +35,7 @@ public class levelsynk implements NetPacket
     public static levelsynk readFrom(DataInputStream in) throws IOException
     {
       int rlen = in.readInt();
-      byte[] k4= new byte[rlen]
+      byte[] k4= new byte[rlen];
       in.readfully(k4);
 
       
