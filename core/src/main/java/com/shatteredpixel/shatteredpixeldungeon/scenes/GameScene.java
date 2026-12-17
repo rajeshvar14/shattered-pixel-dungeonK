@@ -1070,11 +1070,17 @@ if (coopUpdateTimer <= 0f) {
 	  else if (pkt instanceof Herosynk) {
             applyHerosynk((Herosynk) pkt);
 	}
-		/*else if (pkt instanceof LevelSnapshotPacket) {
-            applyLevelSnapshot((LevelSnapshotPacket) pkt);
-        }*/
+		
+		else if (pkt instanceof levelsynk) {
+            applyLevelSnapshot((levelsynk) pkt);
+        }
     }
 }
+	private void applyLevelSnapshot(levelsynk pkt)
+	{
+		CoOpScene.recieveLevel(pkt);
+		
+	}
 	private void applyHerosynk(Herosynk pkt)
 	{
 		if ( Dungeon.comrade== null )
