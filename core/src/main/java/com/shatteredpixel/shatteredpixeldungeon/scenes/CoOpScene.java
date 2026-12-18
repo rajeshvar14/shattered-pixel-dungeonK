@@ -641,7 +641,7 @@ public static void publishLocalState(int position, int targetCell) {
         final CoOpLevelSnapshot.SerializedMetadata metadata =
                 CoOpLevelSnapshot.readMetadata(payload);
 			}
-		catch
+		catch ( Exception e)
 			{
 		}
         if (Gdx.app == null) return;
