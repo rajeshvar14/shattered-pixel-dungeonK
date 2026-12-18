@@ -633,8 +633,9 @@ public static void publishLocalState(int position, int targetCell) {
         final byte[] payload = new byte[length];
         in.readFully(payload);
 */
-		byte[] payload = new byte[lk.k1.length];
-		payload =lk.k1;
+		byte[] payloadtemp = new byte[lk.k1.length];
+		payloadtemp=lk.k1;
+		final byte[] payload = payloadtenp;
         final CoOpLevelSnapshot.SerializedMetadata metadata =
                 CoOpLevelSnapshot.readMetadata(payload);
 
