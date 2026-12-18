@@ -624,7 +624,7 @@ public static void publishLocalState(int position, int targetCell) {
         });
     }
 */
-    public void receiveLevel(levelsynk lk) {
+    public static void receiveLevel(levelsynk lk) {
        /* int length = in.readInt();
         if (length <= 0 || length > MAX_BUNDLE_BYTES) {
             throw new IllegalStateException("Invalid level update size: " + length);
