@@ -1078,7 +1078,7 @@ if (coopUpdateTimer <= 0f) {
 }
 	private void applyLevelSnapshot(levelsynk pkt)
 	{
-		CoOpScene.recieveLevel(pkt);
+		CoOpScene.receiveLevel(pkt);
 		
 	}
 	private void applyHerosynk(Herosynk pkt)
