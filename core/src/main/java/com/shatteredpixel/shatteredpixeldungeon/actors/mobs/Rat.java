@@ -39,11 +39,11 @@ public class Rat extends Mob {
 
 		maxLvl = 5;
 	}
- public int synkid=-1;
+ 
 	@Override
 	protected boolean act() {
 		boolean k2 = true;
-		int kid = this.synkid;
+		
 	//	String state;
 		
 		if (alignment != Alignment.ALLY
@@ -74,12 +74,7 @@ if (state == SLEEPING) {
 	state="passive";
 		//	bundle.put( STATE, Passive.TAG );
 }*/
-		
-		MobSyncPacket k3 = new MobSyncPacket (kid, this.pos,this.HP);
-		if (kid>0 && NetworkManager.isConnected()) {
-    NetworkManager.getDispatcher().send(k3);
-			GLog.h("rat id%d" ,kid);
-		}
+	
 		
 		return k2;
 	}
