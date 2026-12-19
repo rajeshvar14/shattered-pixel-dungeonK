@@ -13,6 +13,7 @@ public class levelsynk implements NetPacket
     {
       klen = ktemp.length;
       k1 = new byte [klen];
+      k1=ktemp.clone();
      // out.writeByte(FRAME_STATE);
       // out.writeInt(payload.length);
       //if(payload!=null)
