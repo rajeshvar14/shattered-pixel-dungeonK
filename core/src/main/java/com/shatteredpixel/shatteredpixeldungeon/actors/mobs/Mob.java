@@ -21,6 +21,9 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.NetworkManager;
+import com.shatteredpixel.shatteredpixeldungeon.LanStreamDispatcher;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -125,7 +128,7 @@ public abstract class Mob extends Char {
 	public AiState state = SLEEPING;
 	
 	public Class<? extends CharSprite> spriteClass;
-	
+	public int synkid=-1;
 	protected int target = -1;
 	
 	public int defenseSkill = 0;
@@ -312,6 +315,8 @@ public void applyCoOpState(int newPos, int newHP, int newHT,
 	
 	@Override
 	protected boolean act() {
+
+		int kid = this.synkid;
 		//if(Dungeon.joinedk){
 		/*	if(Dungeon.comrademob)
 			{
@@ -365,6 +370,12 @@ public void applyCoOpState(int newPos, int newHP, int newHT,
 			GameScene.updateFog(pos, viewDistance+(int)Math.ceil(speed()));
 		}
 
+
+		MobSyncPacket k3 = new MobSyncPacket (kid, this.pos,this.HP);
+		if (kid>0 && NetworkManager.isConnected()) {
+    NetworkManager.getDispatcher().send(k3);
+			GLog.h("rat id%d" ,kid);
+		}
 		return result;
 	//}
 		/*else
