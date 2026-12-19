@@ -220,10 +220,10 @@ public class Dungeon {
 
 	public static void assignCoOpRatSyncIds() {
     for (Mob mob : level.mobs) {
-        if (mob instanceof Rat) {
-            Rat rat = (Rat) mob;
-            rat.synkid = (depth << 16) | (rat.pos + 1);
-        }
+        //if (mob instanceof Rat) {
+       //     Rat rat = (Rat) mob;
+            mob.synkid = (depth << 16) | (mob.pos + 1);
+        
     }
 	}
 
