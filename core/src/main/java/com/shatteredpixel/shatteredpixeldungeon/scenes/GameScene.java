@@ -1142,10 +1142,10 @@ GLog.h("mob recieve");
 //mob.state=pkt.state;
     // 2. Handle death first
   //if (pkt.action == MobSyncPacket.ACTION_DIE || pkt.hp <= 0) {
-	Rat rat = null;
+	Mob rat = null;
 	for (Mob mob : Dungeon.level.mobs) {
-        if (mob instanceof Rat && ((Rat)mob).synkid==pkt.synkid ){
-             rat = (Rat) mob;
+        if (mob.synkid==pkt.synkid ){
+             rat = (Mob) mob;
 			break;
         //    rat.synkid = (depth << 16) | (rat.pos + 1);
         }
@@ -1162,7 +1162,7 @@ GLog.h("mob recieve");
 
     // 3. Handle movement
   //  if (pkt.action == MobSyncPacket.ACTION_MOVE) {
-	if(rat.pos!=pkt.pos){
+/*	if(rat.pos!=pkt.pos){
         int oldPos = rat.pos;
      //   rat.pos = pkt.pos;
     //    Dungeon.level.occupyCell(rat); // Updates level collision grid
@@ -1171,7 +1171,7 @@ GLog.h("mob recieve");
             rat.move(pkt.pos);
 			rat.state = rat.WANDERING;
         
-    }
+    }*/
     // 4. Handle attack animation
  /*   else if (pkt.action == MobSyncPacket.ACTION_ATTACK) {
         // Snap position first in case a move packet was skipped
@@ -1197,7 +1197,7 @@ GLog.h("mob recieve");
 	{	
 		GLog.h("rat hp%d ",pkt.hp);
 		rat.HP=pkt.hp;
-		rat.state = rat.HUNTING;
+	//	rat.state = rat.HUNTING;
        /* if (mob.sprite != null && pkt.targetPos >= 0) {
             mob.sprite.attack(pkt.targetPos);
 	}*/
