@@ -1106,7 +1106,12 @@ public void applyCoOpState(int newPos, int newHP, int newHT,
 	
 	@Override
 	public void die( Object cause ) {
-
+int kid2= this.synkid;
+		MobSyncPacket k4 = new MobSyncPacket (kid2, this.pos,this.HP);
+		if (kid2>0 && NetworkManager.isConnected()) {
+    NetworkManager.getDispatcher().send(k4);
+			GLog.h("rat hp is zero id%d" ,this.HP);
+		}
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down
 			if (EXP % 2 == 1) EXP += Random.Int(2);
