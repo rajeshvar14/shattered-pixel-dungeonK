@@ -224,9 +224,9 @@ private int displayedComradePos = -1;
 	private ActionIndicator action;
 	private ResumeIndicator resume;
 
-	int hpsign;
-	int hphero;
-	int hpcomrade;
+	int hpsign =0;
+	int hphero = 0;
+	int hpcomrade = 0;
 	{
 		inGameScene = true;
 	}
@@ -1089,20 +1089,35 @@ if (coopUpdateTimer <= 0f) {
 		{
 			Dungeon.createCoOpComrade(pkt.pos);
 		}
-		if(hphero>0){
+		if(hphero!=0)
+		{
 		hpsign =Dungeon.hero.HP+(Dungeon.hero.HP-hphero)-(hpcomrade-pkt.hp);
 			hphero=Dungeon.hero.Hp;
 			hpcomrade= pkt.HP;
 		}
-			if(Dungeon.comrade.pos!=pkt.pos)
+		else if (hphero==0)
+		{
+			hphero=Dungeon.hero.Hp;
+			hpcomrade= pkt.HP;
+			if(Dungeon.hero.HP>pkt.hp)
 			{
-	//	Dungeon.thekr.pos=Dungeon.hero.pos;
-	//	Dungeon.hero.pos=pkt.pos;
-				if(Dungeon.hero.HP!=pkt.hp && Dungeon.hero.HP!=Dungeon.hero.HT)
+			hpsign=pkt.hp;
+			}
+		}
+		if(Dungeon.hero.HP!=pkt.hp && hpsign<Dungeon.hero.HT)
 				{
 		Dungeon.hero.HP=hpsign;
 					GLog.h("hp%d",pkt.hp);
 				}
+				else if (hpsign>=Dungeon.hero.HT)
+				{
+					Dungeon.hero.HP=Dungeon.hero.HT;
+				}
+			if(Dungeon.comrade.pos!=pkt.pos)
+			{
+	//	Dungeon.thekr.pos=Dungeon.hero.pos;
+	//	Dungeon.hero.pos=pkt.pos;
+				
 	comradeSprite.move(Dungeon.comrade.pos,pkt.pos);
 			Dungeon.level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
