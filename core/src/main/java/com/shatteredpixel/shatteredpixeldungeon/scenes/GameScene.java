@@ -1092,19 +1092,19 @@ if (coopUpdateTimer <= 0f) {
 		if(hphero!=0)
 		{
 		hpsign =Dungeon.hero.HP+(Dungeon.hero.HP-hphero)-(hpcomrade-pkt.hp);
-			hphero=Dungeon.hero.Hp;
-			hpcomrade= pkt.HP;
+			hphero=Dungeon.hero.HP;
+			hpcomrade= pkt.hp;
 		}
 		else if (hphero==0)
 		{
-			hphero=Dungeon.hero.Hp;
-			hpcomrade= pkt.HP;
+			hphero=Dungeon.hero.HP;
+			hpcomrade= pkt.hp;
 			if(Dungeon.hero.HP>pkt.hp)
 			{
 			hpsign=pkt.hp;
 			}
 		}
-		if(Dungeon.hero.HP!=pkt.hp && hpsign<Dungeon.hero.HT)
+		if(Dungeon.hero.HP!=pkt.hp && hpsign<Dungeon.hero.HT && hpsign != 0)
 				{
 		Dungeon.hero.HP=hpsign;
 					GLog.h("hp%d",pkt.hp);
