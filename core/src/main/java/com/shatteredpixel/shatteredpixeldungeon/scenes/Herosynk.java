@@ -42,6 +42,7 @@ public class Herosynk implements NetPacket
       for(boolean value : fow){
       out.writeBoolean(value);
       }
+      out.flush();
   //    out.write(k1);
     }
     public static Herosynk readFrom(DataInputStream in) throws IOException
