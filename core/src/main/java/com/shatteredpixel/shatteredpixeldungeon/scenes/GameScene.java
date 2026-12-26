@@ -1112,15 +1112,23 @@ if (coopUpdateTimer <= 0f) {
 			hpsign=pkt.hp;
 			}
 		}
-		if(Dungeon.hero.HP!=pkt.hp && hpsign<Dungeon.hero.HT && hpsign != 0)
+		if(Dungeon.hero.HP!=pkt.hp && hpsign<Dungeon.hero.HT && hpsign > 0)
 				{
 		Dungeon.hero.HP=hpsign;
 				//	GLog.h("hp%d",pkt.hp);
 				}
-				else if (hpsign>=Dungeon.hero.HT)
+				else if (hpsign>=Dungeon.hero.HT || hpsign <=0)
 				{
+					if(hpsign>=Dungeon.hero.HT)
+					{
 					Dungeon.hero.HP=Dungeon.hero.HT;
+					}
+					else if (hpsign<=0)
+					{
+						Dungeon.hero.HP=0;
+					}
 				}
+		
 			if(Dungeon.comrade.pos!=pkt.pos)
 			{
 	//	Dungeon.thekr.pos=Dungeon.hero.pos;
