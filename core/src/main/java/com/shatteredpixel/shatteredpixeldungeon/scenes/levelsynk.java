@@ -32,6 +32,7 @@ public class levelsynk implements NetPacket
     //  out.writeInt(pos);
         out.writeInt(klen);
         out.write(k1);
+      out.flush();
   //    out.write(k1);
     }
     public static levelsynk readFrom(DataInputStream in) throws IOException
