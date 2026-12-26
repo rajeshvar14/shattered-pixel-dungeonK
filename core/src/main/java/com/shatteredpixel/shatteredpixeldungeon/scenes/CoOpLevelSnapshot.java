@@ -23,10 +23,11 @@ public final class CoOpLevelSnapshot {
     public final int hostPosition;
     public final int guestPosition;
     public final int terrainCells;
+    public final boolean freshRun;
 
     private SerializedMetadata(int floor, int branch, int width, int height,
                                int hostPosition, int guestPosition,
-                               int terrainCells) {
+                               int terrainCells, boolean freshRun) {
         this.floor = floor;
         this.branch = branch;
         this.width = width;
@@ -34,6 +35,7 @@ public final class CoOpLevelSnapshot {
         this.hostPosition = hostPosition;
         this.guestPosition = guestPosition;
         this.terrainCells = terrainCells;
+        this.freshRun = freshRun;
     }
 }
 
@@ -78,7 +80,8 @@ public static SerializedMetadata readMetadata(byte[] payload) throws Exception {
             level.height(),
             hostPosition,
             guestPosition,
-            level.map.length);
+            level.map.length,
+            bundle.getBoolean("coop_fresh_run"));
 }
     private CoOpLevelSnapshot() {
     }
@@ -147,6 +150,11 @@ public static SerializedMetadata readMetadata(byte[] payload) throws Exception {
 
     /** Serializes the full Level bundle and chooses distinct starting cells. */
     public static SerializedLevel serialize(Level level) {
+        return serialize(level, false);
+    }
+
+    /** Serializes the initial level with whether the host started a new run. */
+    public static SerializedLevel serialize(Level level, boolean freshRun) {
         if (level == null || level.map == null) {
             throw new IllegalArgumentException("Cannot serialize an empty level.");
         }
@@ -176,6 +184,7 @@ public static SerializedMetadata readMetadata(byte[] payload) throws Exception {
         bundle.put("coop_seed", Dungeon.seed);
         bundle.put("coop_class", Dungeon.hero == null
                 ? HeroClass.WARRIOR : Dungeon.hero.heroClass);
+        bundle.put("coop_fresh_run", freshRun);
         bundle.put("coop_host_position", hostPosition);
         bundle.put("coop_guest_position", guestPosition);
 

@@ -138,7 +138,7 @@ private void chooseJoiningClass() {
                } else {
                 CoOpRunState.startFresh();
             }
-            snapshot = CoOpLevelSnapshot.serialize(Dungeon.level);
+            snapshot = CoOpLevelSnapshot.serialize(Dungeon.level, !resumeSavedRun);
         } catch (Exception e) {
             showMessage("Dungeon Setup Failed", readableError(e), "Back", null);
             return;
@@ -321,7 +321,7 @@ NetworkManager.setDispatcher(dispatcher);
 
                              if (!sessionActive) return;
                              try {
-                                if (CoOpRunState.hasSavedRun()) {
+                                if (!metadata.freshRun && CoOpRunState.hasSavedRun()) {
                                      CoOpRunState.restore();
                                      CoOpLevelSnapshot.installReceivedLevel(payload, false);
                                  } else {
