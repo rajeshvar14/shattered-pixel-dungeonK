@@ -1125,7 +1125,7 @@ if (coopUpdateTimer <= 0f) {
 					}
 					else if (hpsign<=0)
 					{
-						Dungeon.hero.HP=0;
+						Dungeon.hero.HP=4;
 					}
 				}
 		
