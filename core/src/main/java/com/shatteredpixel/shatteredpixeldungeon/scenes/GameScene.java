@@ -1091,9 +1091,17 @@ if (coopUpdateTimer <= 0f) {
 		}
 		if(hphero!=0)
 		{
+			if(pkt.hp>0 && pkt.hp<= Dungeon.hero.HT)
+			{
 		hpsign =Dungeon.hero.HP+(Dungeon.hero.HP-hphero)-(hpcomrade-pkt.hp);
 			hphero=Dungeon.hero.HP;
 			hpcomrade= pkt.hp;
+			}
+			else
+			{
+				hpsign=Dungeon.hero.HP;
+				GLog.h("packet hp%d",pkt.hp);
+			}
 		}
 		else if (hphero==0)
 		{
@@ -1107,7 +1115,7 @@ if (coopUpdateTimer <= 0f) {
 		if(Dungeon.hero.HP!=pkt.hp && hpsign<Dungeon.hero.HT && hpsign != 0)
 				{
 		Dungeon.hero.HP=hpsign;
-					GLog.h("hp%d",pkt.hp);
+				//	GLog.h("hp%d",pkt.hp);
 				}
 				else if (hpsign>=Dungeon.hero.HT)
 				{
@@ -1119,7 +1127,7 @@ if (coopUpdateTimer <= 0f) {
 	//	Dungeon.hero.pos=pkt.pos;
 				
 	comradeSprite.move(Dungeon.comrade.pos,pkt.pos);
-			Dungeon.level.heroFOV=pkt.fow.clone();
+			//Dungeon.level.heroFOV=pkt.fow.clone();
 		Dungeon.comrade.pos=pkt.pos;
 		//	Dungeon.level.updateFieldOfView(Dungeon.comrade, Dungeon.level.heroFOV);
 			
