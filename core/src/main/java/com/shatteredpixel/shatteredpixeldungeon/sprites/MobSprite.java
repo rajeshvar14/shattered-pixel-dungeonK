@@ -21,8 +21,12 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
+import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
+import com.watabou.noosa.BitmapText;
+import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.tweeners.AlphaTweener;
 import com.watabou.noosa.tweeners.ScaleTweener;
@@ -33,11 +37,43 @@ public class MobSprite extends CharSprite {
 
 	private static final float FADE_TIME	= 3f;
 	private static final float FALL_TIME	= 1f;
+
+	private BitmapText idLabel;
+
+	@Override
+	public void link(Char ch) {
+		super.link(ch);
+
+		idLabel = new BitmapText(PixelScene.pixelFont);
+		idLabel.text(Integer.toString(ch.id()));
+		idLabel.hardlight(0xFFFFFF);
+		idLabel.measure();
+		if (parent != null) {
+			parent.add(idLabel);
+		}
+		updateIdLabel();
+	}
 	
 	@Override
 	public void update() {
 		sleeping = ch != null && ch.isAlive() && ((Mob)ch).state == ((Mob)ch).SLEEPING;
 		super.update();
+		updateIdLabel();
+	}
+
+	private void updateIdLabel() {
+		if (idLabel != null) {
+			idLabel.x = PixelScene.align(Camera.main, x + (width - idLabel.width()) / 2f);
+			idLabel.y = PixelScene.align(Camera.main, y - idLabel.height());
+			idLabel.visible = visible;
+		}
+	}
+
+	private void removeIdLabel() {
+		if (idLabel != null) {
+			idLabel.killAndErase();
+			idLabel = null;
+		}
 	}
 	
 	@Override
@@ -57,6 +93,7 @@ public class MobSprite extends CharSprite {
 	
 	public void fall() {
 		
+		removeIdLabel();
 		origin.set( width / 2, height - DungeonTilemap.SIZE / 2 );
 		angularSpeed = Random.Int( 2 ) == 0 ? -720 : 720;
 		am = 1;
@@ -80,5 +117,17 @@ public class MobSprite extends CharSprite {
 				am = 1 - progress;
 			}
 		} );
+	}
+
+	@Override
+	public void kill() {
+		removeIdLabel();
+		super.kill();
+	}
+
+	@Override
+	public void destroy() {
+		removeIdLabel();
+		super.destroy();
 	}
 }
