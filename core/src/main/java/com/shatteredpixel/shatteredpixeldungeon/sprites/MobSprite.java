@@ -39,13 +39,13 @@ public class MobSprite extends CharSprite {
 	private static final float FALL_TIME	= 1f;
 
 	private BitmapText idLabel;
-
+public short lableid;
 	@Override
 	public void link(Char ch) {
 		super.link(ch);
-
+lableid=(short)(Mob)ch.synkid;
 		idLabel = new BitmapText(PixelScene.pixelFont);
-		idLabel.text(Integer.toString(ch.id()));
+		idLabel.text(Short.toString(lableid));
 		idLabel.hardlight(0xFFFFFF);
 		idLabel.measure();
 		if (parent != null) {
