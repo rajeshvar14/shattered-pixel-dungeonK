@@ -43,7 +43,8 @@ public short lableid;
 	@Override
 	public void link(Char ch) {
 		super.link(ch);
-lableid=(short)(Mob)ch.synkid;
+		Mob mob1=(Mob)ch;
+lableid=(short)(mob1.synkid);
 		idLabel = new BitmapText(PixelScene.pixelFont);
 		idLabel.text(Short.toString(lableid));
 		idLabel.hardlight(0xFFFFFF);
