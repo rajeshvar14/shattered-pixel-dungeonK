@@ -22,6 +22,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.windows;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.LanStreamDispatcher;
+import com.shatteredpixel.shatteredpixeldungeon.NetworkManager;
 import com.shatteredpixel.shatteredpixeldungeon.SPDAction;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -34,14 +36,17 @@ import com.shatteredpixel.shatteredpixeldungeon.items.bags.VelvetPouch;
 import com.shatteredpixel.shatteredpixeldungeon.messages.Messages;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CoOpHeroPacket;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.InventorySlot;
 import com.shatteredpixel.shatteredpixeldungeon.ui.QuickSlotButton;
+import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RightClickMenu;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.input.GameAction;
 import com.watabou.input.KeyBindings;
 import com.watabou.input.KeyEvent;
@@ -108,6 +113,11 @@ public class WndBag extends WndTabbed {
 
 		int windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
 		int windowHeight = TITLE_HEIGHT + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+		boolean showSyncButton = bag == Dungeon.hero.belongings.backpack
+				&& selector == null && NetworkManager.isConnected();
+		if (showSyncButton) {
+			windowHeight += 20;
+		}
 
 		if (PixelScene.landscape()){
 			while (slotHeight >= 24 && (windowHeight + 20 + chrome.marginTop()) > PixelScene.uiCamera.height){
@@ -124,6 +134,25 @@ public class WndBag extends WndTabbed {
 		placeTitle( bag, windowWidth );
 		
 		placeItems( bag );
+
+		if (showSyncButton) {
+			RedButton sync = new RedButton(Messages.get(this, "sync"), 8) {
+				@Override
+				protected void onClick() {
+					LanStreamDispatcher dispatcher = NetworkManager.getDispatcher();
+					try {
+						if (dispatcher == null
+								|| !dispatcher.send(CoOpHeroPacket.heroSnapshot(Dungeon.hero))) {
+							GLog.w(Messages.get(WndBag.this, "sync_failed"));
+						}
+					} catch (IllegalStateException e) {
+						GLog.w(Messages.get(WndBag.this, "sync_failed"));
+					}
+				}
+			};
+			sync.setRect(0, windowHeight - 18, windowWidth, 18);
+			add(sync);
+		}
 
 		resize( windowWidth, windowHeight );
 

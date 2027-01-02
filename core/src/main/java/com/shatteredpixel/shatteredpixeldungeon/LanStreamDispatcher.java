@@ -2,6 +2,7 @@ package com.shatteredpixel.shatteredpixeldungeon;
 
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MobSyncPacket;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.Herosynk;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.CoOpHeroPacket;
 import java.io.BufferedInputStream;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.levelsynk;
 import java.io.BufferedOutputStream;
@@ -83,6 +84,9 @@ public class LanStreamDispatcher {
                         case NetPacket.TYPE_MOB_SYNC:
                             received = MobSyncPacket.readFrom(in);
                             break;
+                        case NetPacket.TYPE_COOP_HERO_SYNC:
+                            received = CoOpHeroPacket.readFrom(in);
+                            break;
                         default:
                             throw new IOException("Unknown packet type: " + type);
                     }
@@ -110,15 +114,18 @@ public class LanStreamDispatcher {
     }
 
     // Call from ANY game thread to send Level Snapshots, Mob updates, etc.
-    public void send(NetPacket packet) {
-        if (!running) return;
-        if (!outboundQueue.offer(packet)) {
-            // Avoid dropping Level Snapshots if queue is full; only drop stale mob updates
-            if (packet.getType() == NetPacket.TYPE_MOB_SYNC) {
-                outboundQueue.poll();
-                outboundQueue.offer(packet);
+    public boolean send(NetPacket packet) {
+        if (!running || packet == null) return false;
+        if (outboundQueue.offer(packet)) return true;
+
+        // Stale mob state is expendable; keep queued level and inventory snapshots.
+        for (NetPacket queued : outboundQueue) {
+            if (queued.getType() == NetPacket.TYPE_MOB_SYNC
+                    && outboundQueue.remove(queued)) {
+                return outboundQueue.offer(packet);
             }
         }
+        return false;
     }
 
     // Call inside GameScene.update() on the main LibGDX thread

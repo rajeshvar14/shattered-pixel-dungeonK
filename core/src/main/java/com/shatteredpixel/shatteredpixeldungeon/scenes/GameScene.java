@@ -24,7 +24,9 @@ package com.shatteredpixel.shatteredpixeldungeon.scenes;
 import com.shatteredpixel.shatteredpixeldungeon.LanStreamDispatcher;
 import com.shatteredpixel.shatteredpixeldungeon.NetPacket;
 import com.shatteredpixel.shatteredpixeldungeon.NetworkManager;
+import com.shatteredpixel.shatteredpixeldungeon.QuickSlot;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.MobSyncPacket;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Comrade;
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
@@ -131,6 +133,7 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndResurrect;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndUpgrade;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndCoOpInventory;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.glwrap.Blending;
 import com.watabou.input.ControllerHandler;
@@ -1076,6 +1079,9 @@ if (coopUpdateTimer <= 0f) {
 		else if (pkt instanceof levelsynk) {
             applyLevelSnapshot((levelsynk) pkt);
         }
+        else if (pkt instanceof CoOpHeroPacket) {
+            applyCoOpHeroPacket((CoOpHeroPacket) pkt);
+        }
     }
 }
 	private void applyLevelSnapshot(levelsynk pkt)
@@ -1083,6 +1089,65 @@ if (coopUpdateTimer <= 0f) {
 		CoOpScene.receiveLevel(pkt);
 		
 	}
+
+    private void applyCoOpHeroPacket(CoOpHeroPacket pkt) {
+        if (Dungeon.hero == null) {
+            return;
+        }
+
+        try {
+            if (pkt.mode() == CoOpHeroPacket.HERO_SNAPSHOT) {
+                if (Dungeon.comrade == null) {
+                    Dungeon.createCoOpComrade(Dungeon.hero.pos);
+                }
+                pkt.restoreHero(Dungeon.comrade);
+                syncComradeSprite();
+                show(new WndCoOpInventory());
+            } else if (pkt.mode() == CoOpHeroPacket.BACKPACK_UPDATE) {
+                Item[] previousQuickslot = new Item[QuickSlot.SIZE];
+                String[] fingerprints = new String[QuickSlot.SIZE];
+                for (int i = 0; i < QuickSlot.SIZE; i++) {
+                    previousQuickslot[i] = Dungeon.quickslot.getItem(i);
+                    if (previousQuickslot[i] != null) {
+                        fingerprints[i] = CoOpHeroPacket.fingerprint(previousQuickslot[i]);
+                    }
+                }
+                pkt.restoreBackpack(Dungeon.hero);
+                for (int i = 0; i < QuickSlot.SIZE; i++) {
+                    Item previous = previousQuickslot[i];
+                    if (previous == null || Dungeon.hero.belongings.contains(previous)) {
+                        continue;
+                    }
+
+                    Item replacement = null;
+                    for (Item item : Dungeon.hero.belongings) {
+                        if (fingerprints[i].equals(CoOpHeroPacket.fingerprint(item))) {
+                            replacement = item;
+                            break;
+                        }
+                    }
+                    if (replacement != null) {
+                        Dungeon.quickslot.setSlot(i, replacement);
+                    } else {
+                        Item placeholder = previous.virtual();
+                        if (placeholder == null) {
+                            Dungeon.quickslot.clearSlot(i);
+                        } else {
+                            Dungeon.quickslot.setSlot(i, placeholder);
+                        }
+                    }
+                }
+                Item.updateQuickslot();
+                if (WndBag.INSTANCE != null) {
+                    WndBag.INSTANCE.hide();
+                    show(new WndBag(Dungeon.hero.belongings.backpack));
+                }
+                GLog.p(Messages.get(WndCoOpInventory.class, "update_received"));
+            }
+        } catch (IOException | RuntimeException e) {
+            GLog.w(Messages.get(WndCoOpInventory.class, "receive_failed", e.getMessage()));
+        }
+    }
 	private void applyHerosynk(Herosynk pkt)
 	{
 		if ( Dungeon.comrade== null )
